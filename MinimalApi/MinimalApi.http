@@ -1,6 +1,26 @@
-@MinimalApi_HostAddress = http://localhost:5162
+@MinimalApi_HostAddress = https://localhost:7265
 
 GET {{MinimalApi_HostAddress}}/weatherforecast/
 Accept: application/json
 
+###
+
+POST {{MinimalApi_HostAddress}}/login
+Content-Type: application/json
+
+{
+  "email": "admin@admin.com",
+  "password": "Admin@1234!"
+}
+
+###
+
+
+GET {{MinimalApi_HostAddress}}/test
+
+###
+
+@email=lokebendtsen@gmail.com
+DELETE {{MinimalApi_HostAddress}}/users/{{email}}
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoiYWRtaW5AYWRtaW4uY29tIiwic3ViIjoiYWRtaW5AYWRtaW4uY29tIiwianRpIjoiMTBiYjcyNzMtMGQ4Ny00M2FkLTllOWUtM2I0NzgyZDc4ODk1Iiwicm9sZSI6IkFkbWluIiwiZXhwIjoxNzgxNDU5MjAyLCJpc3MiOiJodHRwczovL2xvY2FsaG9zdDo3MjY1IiwiYXVkIjoiaHR0cHM6Ly9sb2NhbGhvc3Q6NzI2NSJ9.LfkZRZPMssVlBmFCwKQLKX3axRFNZBmajhHaHNgfcUA
 ###

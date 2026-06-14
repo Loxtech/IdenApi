@@ -97,6 +97,15 @@ app.MapGet("/test", (HttpContext http) =>
     return Results.Ok(new { user = name });
 }).RequireAuthorization("RequireAdministratorRole");
 
+app.MapDelete("/users/{email}", async (string email, UserManager<IdentityUser> userManager) =>
+{
+    var user = await userManager.FindByEmailAsync(email);
+    if (user == null) return Results.NotFound("User not found");
+
+    var result = await userManager.DeleteAsync(user);
+    return result.Succeeded ? Results.Ok("User deleted") : Results.BadRequest(result.Errors);
+})
+.RequireAuthorization("RequireAdministratorRole");
 async Task<string> GenerateJwtToken(IdentityUser user, UserManager<IdentityUser> userManager)
 {
     var roles = await userManager.GetRolesAsync(user);
@@ -125,3 +134,4 @@ async Task<string> GenerateJwtToken(IdentityUser user, UserManager<IdentityUser>
 
 
 app.Run();
+public partial class Program { }
