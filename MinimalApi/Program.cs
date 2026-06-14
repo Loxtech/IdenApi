@@ -134,4 +134,7 @@ async Task<string> GenerateJwtToken(IdentityUser user, UserManager<IdentityUser>
 
 
 app.Run();
-public partial class Program { }
+namespace MinimalApi
+{
+    public partial class Program { }
+}
